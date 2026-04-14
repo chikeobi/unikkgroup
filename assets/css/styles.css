@@ -1579,9 +1579,12 @@ body.menu-open {
     display: none;
   }
 
-  .mobile-toggle,
-  .mobile-menu {
+  .mobile-toggle {
     display: block;
+  }
+
+  .mobile-menu {
+    display: none;
   }
 
   .mobile-menu:not([hidden]) {
@@ -1598,12 +1601,18 @@ body.menu-open {
 
   .mobile-menu-inner {
     padding: 1.5rem 0 2rem;
+    text-align: center;
   }
 
   .mobile-nav {
     display: grid;
     gap: 1rem;
     margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .mobile-nav a {
+    color: var(--white);
   }
 
   .mobile-shop {

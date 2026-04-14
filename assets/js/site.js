@@ -120,7 +120,8 @@
             </button>
             <button class="icon-button mobile-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">
               <span class="sr-only">Toggle menu</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="icon-hamburger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 6l12 12M6 18L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
         </div>
@@ -600,19 +601,48 @@
       const navToggle = event.target.closest("[data-nav-toggle]");
       if (navToggle) {
         const menu = document.querySelector("#mobile-menu");
+        const hamburger = navToggle.querySelector(".icon-hamburger");
+        const close = navToggle.querySelector(".icon-close");
         const expanded = navToggle.getAttribute("aria-expanded") === "true";
         navToggle.setAttribute("aria-expanded", String(!expanded));
         menu.hidden = expanded;
         document.body.classList.toggle("menu-open", !expanded);
+        if (hamburger && close) {
+          hamburger.style.display = expanded ? "block" : "none";
+          close.style.display = expanded ? "none" : "block";
+        }
+      }
+
+      const isClickInsideMenu = event.target.closest("#mobile-menu");
+      const isClickOnToggle = event.target.closest("[data-nav-toggle]");
+      const menu = document.querySelector("#mobile-menu");
+      const toggle = document.querySelector("[data-nav-toggle]");
+      const hamburger = toggle?.querySelector(".icon-hamburger");
+      const close = toggle?.querySelector(".icon-close");
+      
+      if (!isClickInsideMenu && !isClickOnToggle && menu && !menu.hidden && toggle) {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+        if (hamburger && close) {
+          hamburger.style.display = "block";
+          close.style.display = "none";
+        }
       }
 
       if (event.target.closest(".mobile-nav a")) {
         const menu = document.querySelector("#mobile-menu");
         const toggle = document.querySelector("[data-nav-toggle]");
+        const hamburger = toggle?.querySelector(".icon-hamburger");
+        const close = toggle?.querySelector(".icon-close");
         if (menu && toggle) {
           menu.hidden = true;
           toggle.setAttribute("aria-expanded", "false");
           document.body.classList.remove("menu-open");
+          if (hamburger && close) {
+            hamburger.style.display = "block";
+            close.style.display = "none";
+          }
         }
       }
 
