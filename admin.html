@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - UNIKK Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      .admin-container {
+        max-width: 1100px;
+        margin: 120px auto 60px;
+        padding: 0 2rem;
+      }
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+      .admin-header h1 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        color: var(--charcoal);
+      }
+      .admin-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      @media (max-width: 900px) {
+        .admin-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .admin-form {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+      .admin-form h2 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--charcoal);
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.4rem;
+        color: var(--charcoal);
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: border-color var(--transition);
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--red);
+      }
+      .form-group textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .size-options {
+        background: var(--cream);
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 0.5rem;
+      }
+      .size-options h4 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+        color: var(--charcoal);
+      }
+      .size-option-row {
+        display: grid;
+        grid-template-columns: 1fr 100px auto;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .size-option-row input {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+      }
+      .size-option-row input[type="number"] {
+        width: 100%;
+      }
+      .remove-size-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 8px;
+        background: var(--red);
+        color: var(--white);
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+      .add-size-btn {
+        margin-top: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: 2px dashed var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--gray);
+        font-size: 0.85rem;
+        cursor: pointer;
+        width: 100%;
+        transition: all var(--transition);
+      }
+      .add-size-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .product-list {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+      .product-list h2 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--charcoal);
+        position: sticky;
+        top: 0;
+        background: var(--white);
+        padding-bottom: 1rem;
+      }
+      .admin-product-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        background: var(--cream);
+      }
+      .admin-product-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .admin-product-info {
+        flex: 1;
+      }
+      .admin-product-info h4 {
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+      .admin-product-info p {
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+      .admin-product-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .admin-product-actions button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .btn-edit {
+        background: var(--yellow);
+        color: var(--charcoal);
+      }
+      .btn-delete {
+        background: var(--red);
+        color: var(--white);
+      }
+      .notification {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        color: var(--white);
+        background: var(--red);
+        box-shadow: var(--shadow);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 9999;
+      }
+      .notification.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .preview-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: rgba(255, 0, 26, 0.1);
+        color: var(--red);
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .help-text {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-top: 0.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-site-header-root></div>
+
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>Product Admin</h1>
+        <a href="index.html" class="button button-secondary">Back to Site</a>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-form">
+          <h2 id="form-title">Add New Product</h2>
+          <form id="product-form">
+            <input type="hidden" id="product-id" />
+
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="product-name" required placeholder="e.g., Palm Oil" />
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="product-description" required placeholder="Brief product description..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Category</label>
+              <select id="product-category">
+                <option value="Oils & Fats">Oils & Fats</option>
+                <option value="Flours & Starches">Flours & Starches</option>
+                <option value="Grains & Rice">Grains & Rice</option>
+                <option value="Spices & Seasonings">Spices & Seasonings</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="url" id="product-image" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label>Sizes / Weights</label>
+              <p class="help-text">Add sizes with weights (e.g., 8oz, 1lb, 1 Liter). Customers select size before adding to cart.</p>
+              <div class="size-options" id="size-options">
+                <h4>Weight Options</h4>
+                <div class="size-option-row">
+                  <input type="text" class="size-name" placeholder="Weight (e.g., 8oz, 1lb)" value="8oz" />
+                  <input type="number" class="size-price" placeholder="Price" step="0.01" min="0" value="10.00" />
+                  <button type="button" class="remove-size-btn" onclick="removeSizeRow(this)">×</button>
+                </div>
+              </div>
+              <button type="button" class="add-size-btn" onclick="addSizeRow()">+ Add Another Size/Weight</button>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="button button-primary" id="submit-btn">Add Product</button>
+              <button type="button" class="button button-secondary" id="cancel-btn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="product-list">
+          <h2>Existing Products</h2>
+          <div id="products-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <div data-site-footer-root></div>
+
+    <script>
+      const ADMIN_STORAGE_KEY = "unikk-admin-products";
+
+      function loadAdminProducts() {
+        const stored = localStorage.getItem(ADMIN_STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function saveAdminProducts(products) {
+        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(products));
+      }
+
+      function loadDefaultProducts() {
+        return window.UNIKK_DATA ? window.UNIKK_DATA.products : [];
+      }
+
+      function showNotification(message) {
+        const el = document.getElementById("notification");
+        el.textContent = message;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      function renderProductsList() {
+        const container = document.getElementById("products-list");
+        const adminProducts = loadAdminProducts();
+        const defaultProducts = loadDefaultProducts();
+
+        let html = '<p class="preview-badge">Default Products (read-only)</p>';
+        defaultProducts.forEach(p => {
+          const sizes = p.sizes && p.sizes.length > 0 ? p.sizes : [{name: "Default", price: p.price}];
+          const priceRange = sizes.length > 1 
+            ? `$${Math.min(...sizes.map(s => s.price)).toFixed(2)} - $${Math.max(...sizes.map(s => s.price)).toFixed(2)}`
+            : `$${p.price.toFixed(2)}`;
+          html += `
+            <div class="admin-product-item">
+              <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/60?text=No+Image'" />
+              <div class="admin-product-info">
+                <h4>${p.name}</h4>
+                <p>${priceRange} - ${p.category}</p>
+              </div>
+            </div>
+          `;
+        });
+
+        if (adminProducts.length > 0) {
+          html += '<p class="preview-badge" style="margin-top:1.5rem;">Your Custom Products</p>';
+          adminProducts.forEach(p => {
+            const sizes = p.sizes && p.sizes.length > 0 ? p.sizes : [{name: "Default", price: p.price}];
+            const priceRange = sizes.length > 1 
+              ? `$${Math.min(...sizes.map(s => s.price)).toFixed(2)} - $${Math.max(...sizes.map(s => s.price)).toFixed(2)}`
+              : `$${p.price.toFixed(2)}`;
+            html += `
+              <div class="admin-product-item">
+                <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/60?text=No+Image'" />
+                <div class="admin-product-info">
+                  <h4>${p.name}</h4>
+                  <p>${priceRange} - ${p.category}</p>
+                </div>
+                <div class="admin-product-actions">
+                  <button class="btn-edit" onclick="editProduct('${p.id}')">Edit</button>
+                  <button class="btn-delete" onclick="deleteProduct('${p.id}')">Delete</button>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        container.innerHTML = html;
+      }
+
+      function generateId() {
+        return "custom-" + Date.now() + "-" + Math.random().toString(36).substr(2, 9);
+      }
+
+      function addSizeRow(name = "", price = "") {
+        const container = document.getElementById("size-options");
+        const row = document.createElement("div");
+        row.className = "size-option-row";
+        row.innerHTML = `
+          <input type="text" class="size-name" placeholder="Size (e.g., 1 Liter)" value="${name}" />
+          <input type="number" class="size-price" placeholder="Price" step="0.01" min="0" value="${price}" />
+          <button type="button" class="remove-size-btn" onclick="removeSizeRow(this)">×</button>
+        `;
+        container.appendChild(row);
+      }
+
+      function removeSizeRow(btn) {
+        const rows = document.querySelectorAll(".size-option-row");
+        if (rows.length > 1) {
+          btn.closest(".size-option-row").remove();
+        }
+      }
+
+      function getSizesFromForm() {
+        const rows = document.querySelectorAll(".size-option-row");
+        const sizes = [];
+        rows.forEach(row => {
+          const name = row.querySelector(".size-name").value.trim();
+          const price = parseFloat(row.querySelector(".size-price").value);
+          if (name && !isNaN(price)) {
+            sizes.push({ name, price });
+          }
+        });
+        return sizes;
+      }
+
+      function setSizesInForm(sizes) {
+        const container = document.getElementById("size-options");
+        container.innerHTML = "<h4>Size Options</h4>";
+        if (sizes && sizes.length > 0) {
+          sizes.forEach(size => {
+            addSizeRow(size.name, size.price);
+          });
+        } else {
+          addSizeRow();
+        }
+      }
+
+      function editProduct(id) {
+        const products = loadAdminProducts();
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        document.getElementById("product-id").value = product.id;
+        document.getElementById("product-name").value = product.name;
+        document.getElementById("product-description").value = product.description;
+        document.getElementById("product-category").value = product.category;
+        document.getElementById("product-image").value = product.image;
+
+        setSizesInForm(product.sizes || [{name: "8oz", price: product.price}]);
+
+        document.getElementById("form-title").textContent = "Edit Product";
+        document.getElementById("submit-btn").textContent = "Update Product";
+        document.getElementById("cancel-btn").style.display = "inline-block";
+        
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function deleteProduct(id) {
+        if (!confirm("Delete this product?")) return;
+        let products = loadAdminProducts();
+        products = products.filter(p => p.id !== id);
+        saveAdminProducts(products);
+        renderProductsList();
+        showNotification("Product deleted");
+      }
+
+      function resetForm() {
+        document.getElementById("product-form").reset();
+        document.getElementById("product-id").value = "";
+        document.getElementById("form-title").textContent = "Add New Product";
+        document.getElementById("submit-btn").textContent = "Add Product";
+        document.getElementById("cancel-btn").style.display = "none";
+        setSizesInForm();
+      }
+
+      document.getElementById("product-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("product-id").value;
+        const sizes = getSizesFromForm();
+
+        if (sizes.length === 0) {
+          showNotification("Please add at least one size with price");
+          return;
+        }
+
+        const defaultPrice = sizes[0].price;
+
+        const productData = {
+          id: id || generateId(),
+          name: document.getElementById("product-name").value,
+          description: document.getElementById("product-description").value,
+          price: defaultPrice,
+          sizes: sizes,
+          category: document.getElementById("product-category").value,
+          image: document.getElementById("product-image").value,
+          origin: "",
+          badges: [],
+          rating: 4.5,
+          details: document.getElementById("product-description").value,
+          originStory: "Custom product added via admin.",
+          nutrition: "See product label.",
+          ingredients: "See product label.",
+          gallery: [document.getElementById("product-image").value || "https://via.placeholder.com/900"],
+          reviews: []
+        };
+
+        let products = loadAdminProducts();
+
+        if (id) {
+          const index = products.findIndex(p => p.id === id);
+          if (index !== -1) {
+            products[index] = productData;
+          }
+          showNotification("Product updated");
+        } else {
+          products.push(productData);
+          showNotification("Product added");
+        }
+
+        saveAdminProducts(products);
+        renderProductsList();
+        resetForm();
+      });
+
+      document.getElementById("cancel-btn").addEventListener("click", resetForm);
+
+      renderProductsList();
+    </script>
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>

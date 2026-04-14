@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | The UNIKK Group</title>
+    <meta
+      name="description"
+      content="Shop premium Nigerian food products from oils and flours to grains, spices, and snacks."
+    />
+    <meta name="theme-color" content="#FF001A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/js/data.js"></script>
+    <script defer src="assets/js/site.js"></script>
+  </head>
+  <body data-page="products">
+    <div data-site-header-root></div>
+    <main id="main-content">
+      <section class="section" style="padding-top:calc(var(--header-height) + 2rem)">
+        <div class="shell">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow">Featured Products</p>
+              <h2>From our farms to your table.</h2>
+            </div>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Product categories" data-reveal>
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-product-filter="All Products">All Products</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-product-filter="Oils & Fats">Oils & Fats</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-product-filter="Flours & Starches">Flours & Starches</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-product-filter="Grains & Rice">Grains & Rice</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-product-filter="Spices & Seasonings">Spices & Seasonings</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-product-filter="Snacks">Snacks</button>
+          </div>
+          <div class="product-grid" data-products-grid></div>
+        </div>
+      </section>
+    </main>
+    <div data-site-footer-root></div>
+  </body>
+</html>

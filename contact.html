@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | The UNIKK Group</title>
+    <meta
+      name="description"
+      content="Contact The UNIKK Group for sales, partnerships, media, logistics, and general inquiries."
+    />
+    <meta name="theme-color" content="#FF001A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="assets/js/data.js"></script>
+    <script defer src="assets/js/site.js"></script>
+  </head>
+  <body data-page="contact">
+    <div data-site-header-root></div>
+    <main id="main-content">
+      <section class="section" style="padding-top:calc(var(--header-height) + 2rem)">
+        <div class="shell contact-layout">
+          <div class="contact-card" data-reveal>
+            <p class="eyebrow">Contact</p>
+            <h2>Talk to UNIKK.</h2>
+            <div class="contact-block">
+              <h3>U.S.A HQ</h3>
+              <p>UNIKK Service Inc.<br />Michigan, USA</p>
+            </div>
+            <div class="contact-block">
+              <h3>Nigeria HQ</h3>
+              <p>SUPER UNIKK 1 PRODUCTS AND SERVICES<br />Enugu, Nigeria</p>
+            </div>
+            <div class="contact-block">
+              <h3>Reach Us</h3>
+              <p><a href="tel:7346465050">(734) 646-5050</a><br /><a href="tel:7343447997">(734) 344-7997</a></p>
+            </div>
+            <div class="contact-block">
+              <h3>Hours</h3>
+              <p>Mon-Fri 9am-6pm</p>
+            </div>
+          </div>
+
+          <div class="contact-form-card" data-reveal>
+            <p class="eyebrow">Send a Message</p>
+            <h2>Sales, partnerships, media, and general inquiries.</h2>
+            <form class="contact-form" action="mailto:nene@theunikkgroup.com" method="post" enctype="text/plain">
+              <div class="field-grid">
+                <input type="text" name="name" placeholder="Name" required />
+                <input type="email" name="email" placeholder="Email" required />
+              </div>
+              <select name="subject" required>
+                <option value="">Select subject</option>
+                <option value="sales">Sales</option>
+                <option value="partnerships">Partnerships</option>
+                <option value="media">Media</option>
+                <option value="general">General</option>
+              </select>
+              <textarea name="message" placeholder="Message" required></textarea>
+              <button class="button button-primary" type="submit">Send Message</button>
+              <p class="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <div data-site-footer-root></div>
+  </body>
+</html>
